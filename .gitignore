@@ -1,0 +1,45 @@
+# Rust build artifacts
+/ext/relate/target/
+/target/
+/ext/relate/Cargo.lock
+
+# Generated Makefile and compiled extension
+/ext/relate/Makefile
+/ext/relate/*.bundle
+/ext/relate/*.so
+/ext/relate/*.dll
+/ext/relate/*.bundle.dSYM/
+
+# Build logs and temp files
+/ext/relate/mkmf.log
+/ext/relate/.sitearchdir.time
+
+# Ruby build artifacts
+/tmp/
+/pkg/
+*.gem
+/doc/
+/.yardoc/
+
+# Bundler
+/.bundle/
+/vendor/bundle/
+Gemfile.lock
+
+# RSpec
+/.rspec_status
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Compiled library location
+/lib/relate/*.bundle
+/lib/relate/*.so
+/lib/relate/*.dll
+/lib/relate/[0-9]*/

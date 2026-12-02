@@ -1,0 +1,22 @@
+[package]
+name = "relate_rb"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+publish = false
+license = "Apache-2.0"
+description = "Ruby bindings for RelateDB"
+
+[lib]
+name = "relate_rb"
+crate-type = ["cdylib"]
+
+[dependencies]
+relate = { version = "1.5.0", features = ["parquet"] }
+relate-model = "1.5.0"
+relate-core = "1.5.0"
+magnus = { version = "0.9.4", features = ["rb-sys"] }
+rb-sys = { version = "0.9.130", features = ["stable-api-compiled-fallback"] }
+chrono = "0.4"
+indexmap = "2"
+serde_json = "1"

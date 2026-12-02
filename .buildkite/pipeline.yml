@@ -1,0 +1,34 @@
+agents:
+  queue: hosted-linux
+
+cache: ".buildkite/cache-volume"
+
+env:
+  MISE_GITHUB_ATTESTATIONS: "false"
+  MISE_RUBY_GITHUB_ATTESTATIONS: "false"
+
+common_mise_plugin: &mise_plugin
+  version: 2026.6.6
+
+steps:
+  - group: ":ruby: Build & Test"
+    steps:
+      - label: ":ruby: Ruby 4.0"
+        command: mise run ci:test
+        plugins:
+          - mise#v1.1.4: *mise_plugin
+
+  - label: ":rubocop: Lint"
+    command: mise run ci:rubocop
+    plugins:
+      - mise#v1.1.4: *mise_plugin
+
+  - label: ":rust: Cargo Check & Clippy"
+    command: mise run ci:clippy
+    plugins:
+      - mise#v1.1.4: *mise_plugin
+
+  - label: ":books: YARD Docs"
+    command: mise run ci:yard
+    plugins:
+      - mise#v1.1.4: *mise_plugin
