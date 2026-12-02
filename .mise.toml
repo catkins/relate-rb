@@ -118,11 +118,11 @@ mkdir -p pkg
 
 # Prefer gem build over rake build so we always get the pure ruby-platform
 # source gem (required for RubyGems gem-level latest metadata).
-gem build relate.gemspec --output "pkg/relate-build.gem"
+gem build relatedb.gemspec --output "pkg/relatedb-build.gem"
 
 version="$(ruby -r ./lib/relate/version -e 'print Relate::VERSION')"
-gem_file="pkg/relate-${version}.gem"
-mv -f pkg/relate-build.gem "$gem_file"
+gem_file="pkg/relatedb-${version}.gem"
+mv -f pkg/relatedb-build.gem "$gem_file"
 
 ruby -e '
 require "rubygems/package"
@@ -145,7 +145,7 @@ if [ -z "$gem_file" ]; then gem_file="$(find pkg -name '*.gem' | head -n 1)"; fi
 if [ -z "$gem_file" ] || [ ! -f "$gem_file" ]; then echo "No gem found to smoke install" >&2; exit 1; fi
 gem install "$gem_file" --no-document
 smoke_dir="$(mktemp -d)"; cd "$smoke_dir"
-ruby -rrelate -e 'puts Relate::VERSION'
+ruby -rrelatedb -e 'puts Relate::VERSION'
 """
 
 [tasks."release:publish-gems"]
@@ -157,13 +157,13 @@ test -n "${GEM_HOST_API_KEY:-}" || { echo "GEM_HOST_API_KEY is required" >&2; ex
 
 version="$(ruby -r ./lib/relate/version -e 'print Relate::VERSION')"
 required=(
-  "pkg/relate-${version}.gem"
-  "pkg/relate-${version}-x86_64-linux.gem"
-  "pkg/relate-${version}-aarch64-linux.gem"
-  "pkg/relate-${version}-x86_64-linux-musl.gem"
-  "pkg/relate-${version}-aarch64-linux-musl.gem"
-  "pkg/relate-${version}-arm64-darwin.gem"
-  "pkg/relate-${version}-x86_64-darwin.gem"
+  "pkg/relatedb-${version}.gem"
+  "pkg/relatedb-${version}-x86_64-linux.gem"
+  "pkg/relatedb-${version}-aarch64-linux.gem"
+  "pkg/relatedb-${version}-x86_64-linux-musl.gem"
+  "pkg/relatedb-${version}-aarch64-linux-musl.gem"
+  "pkg/relatedb-${version}-arm64-darwin.gem"
+  "pkg/relatedb-${version}-x86_64-darwin.gem"
 )
 
 missing=0
@@ -188,7 +188,7 @@ unless spec.platform == Gem::Platform::RUBY
   exit 1
 end
 puts "OK: ruby-platform gem present (#{path})"
-' "pkg/relate-${version}.gem"
+' "pkg/relatedb-${version}.gem"
 
 for gem_file in "${required[@]}"; do
   echo "Pushing ${gem_file}"

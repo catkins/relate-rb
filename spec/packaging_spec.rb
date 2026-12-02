@@ -5,11 +5,12 @@ require "spec_helper"
 RSpec.describe "Gem packaging" do
   let(:spec) do
     Dir.chdir(File.expand_path("..", __dir__)) do
-      Gem::Specification.load("relate.gemspec")
+      Gem::Specification.load("relatedb.gemspec")
     end
   end
 
-  it "requires Ruby 4.0 or newer" do
+  it "uses the relatedb gem name and requires Ruby 4.0 or newer" do
+    expect(spec.name).to eq("relatedb")
     expect(spec.required_ruby_version).to eq(Gem::Requirement.new(">= 4.0.0"))
   end
 
@@ -19,6 +20,7 @@ RSpec.describe "Gem packaging" do
 
   it "includes Ruby sources, Rust extension sources, and documentation files" do
     expect(spec.files).to include(
+      "lib/relatedb.rb",
       "lib/relate.rb",
       "ext/relate/Cargo.toml",
       "ext/relate/extconf.rb",

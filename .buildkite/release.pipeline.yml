@@ -79,5 +79,5 @@
 #     plugins:
 #       - mise#v1.1.4: *mise_plugin
 #       - rubygems-oidc#v0.2.0:
-#           # Replace with the RubyGems OIDC API key role created for the `relate` gem.
+#           # Replace with the RubyGems OIDC API key role created for the `relatedb` gem.
 #           role: REPLACE_WITH_RUBYGEMS_OIDC_ROLE

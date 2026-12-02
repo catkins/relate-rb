@@ -3,7 +3,7 @@
 require_relative "lib/relate/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "relate"
+  spec.name = "relatedb"
   spec.version = Relate::VERSION
   spec.authors = ["Relate Ruby Contributors"]
   spec.email = []
