@@ -2,5 +2,5 @@
 
 module Relate
   # Current version of the relate Ruby gem.
-  VERSION = "0.1.0"
+  VERSION = "0.0.1"
 end
